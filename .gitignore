@@ -1,2 +1,6 @@
 temp/
 ._*
+ollama.exe
+lib/
+models/
+*.zip
