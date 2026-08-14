@@ -4,9 +4,19 @@ SETLOCAL
 set "DRIVE_PATH=%~dp0"
 
 if not exist "%DRIVE_PATH%ollama.exe" (
-    echo [ERROR] ollama.exe not found.
-    pause
-    exit
+    echo [INFO] ollama.exe not found. Initializing first-run setup...
+    if exist "%DRIVE_PATH%download_assets.bat" (
+        call "%DRIVE_PATH%download_assets.bat"
+    ) else (
+        echo [ERROR] download_assets.bat not found. Cannot automate setup.
+        pause
+        exit
+    )
+    if not exist "%DRIVE_PATH%ollama.exe" (
+        echo [ERROR] Failed to download assets. Please check your internet connection.
+        pause
+        exit
+    )
 )
 
 set "OLLAMA_MODELS=%DRIVE_PATH%models"

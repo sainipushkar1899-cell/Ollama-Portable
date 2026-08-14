@@ -1,74 +1,65 @@
-# OllamaPortable
+# 🚀 OllamaPortable
 
-**OllamaPortable** is a lightweight, self‑contained package that lets you run a local AI model directly from a USB stick on any Windows PC—no internet connection, no heavyweight setup, and no installation required.
+**OllamaPortable** is a lightweight, self-contained distribution that allows you to run powerful AI models directly from a USB drive or a local folder on Windows—**zero installation, zero internet (after first run), and zero host-system modifications.**
 
-## Overview
+## 🌟 Key Features
 
-- **Portability**: Simply plug the USB stick into a Windows machine and run the model.
-- **Zero‑Internet**: Works entirely offline; all binaries and model files are stored on the stick.
-- **Compatibility**: Runs on basic Windows PCs without needing GPU drivers (CPU‑only fallback is included) and also supports CUDA‑enabled machines when the appropriate libraries are present.
-- **Self‑Contained**: Includes the Ollama executable, required DLLs, and a set of pretrained models.
-
-## Features
-
-- Pre‑bundled `ollama.exe` with CPU‑only binaries.
-- Optional CUDA and Vulkan support via the `lib/ollama/` sub‑folders.
-- Several ready‑to‑use models (Gemma, Kimi, Minimax, Qwen…) stored under `models/`.
-- Simple one‑click launch via `run_portable.bat`.
-
-## Requirements
-
-- Windows 10 or later (both 64‑bit and 32‑bit should work, but 64-bit is recommended).
-- No internet connection required.
-- (Optional) For GPU‑accelerated inference, ensure the appropriate CUDA runtime is installed on the host machine. The bundled CUDA DLLs will be used if present.
-
-## Setup & Usage
-
-1. **Copy the folder** to a USB stick (or any external drive).
-2. Plug the USB stick into a Windows PC.
-3. Open a command prompt, navigate to the folder, and run:
-   ```
-   run_portable.bat
-   ```
-   This script sets the necessary environment variables and starts the Ollama server.
-4. Once the server is up, you can interact with the model using the Ollama CLI:
-   ```
-   ollama run <model-name>
-   ```
-   Replace `<model-name>` with one of the available models.
-
-## Download Models
-
-To keep this repository lightweight, the large model files and binaries are hosted on Hugging Face. You will need to download them manually into the `models/` and `lib/` folders.
-
-1. Visit the model repository: [Hugging Face - Saini-Deve99/Ollama-Portable-Models](https://huggingface.co/datasets/Saini-Deve99/Ollama-Portable-Models)
-2. Download the required blobs and manifests.
-3. Place them in the `models/` directory following the structure:
-   - `models/blobs/`
-   - `models/manifests/`
-
-Alternatively, use the provided download script (if available) or `curl`/`wget` to fetch the weights.
-
-## Directory Structure
-
-```
-.
-├─ lib/                # Ollama binary dependencies (CPU, CUDA, Vulkan)
-├─ models/             # Pre‑downloaded model data
-├─ ollama.exe          # Main executable
-├─ run_portable.bat    # Launcher script (sets PATH and starts server)
-├─ temp/               # Temporary files (ignored by Git)
-└─ README.md           # This documentation
-```
-
-## Contributing
-
-Contributions are welcome! See the [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to propose changes, report bugs, or improve documentation.
-
-## License
-
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
+- **🔌 True Portability**: Carry your AI in your pocket. Plug into any Windows PC and start chatting.
+- **🌐 Zero-Internet (Offline)**: Once the initial assets are downloaded, the system works entirely offline.
+- **⚡ Low Friction**: No need for administrative privileges or complex environment setup.
+- **💻 Hardware Agnostic**: Optimized for CPU-only fallback, but automatically leverages CUDA/Vulkan if supported by the host machine.
+- **📦 Bundled Models**: Comes pre-configured with high-performance models like `Qwen2.5-Coder:3b`.
 
 ---
 
-*Feel free to customize this README further to reflect any additional details or usage notes specific to your distribution.*
+## 🛠️ Setup & Quick Start
+
+### 1. Installation
+Simply clone this repository or download the ZIP file and move it to your preferred location (e.g., a USB stick).
+
+### 2. First-Run Setup (Internet Required ⚠️)
+The first time you launch the application, it will automatically download the required binaries and model files from Hugging Face to keep the initial repository size small.
+
+1. Double-click `run_portable.bat`.
+2. The script will detect missing files and trigger `download_assets.bat`.
+3. Once the download and extraction are complete, the AI engine will start automatically.
+
+### 3. Daily Usage (Fully Offline 🔋)
+After the first run, you can move the folder to a machine with **no internet connection**.
+
+1. Run `run_portable.bat`.
+2. Interact with the model via the terminal.
+3. When finished, the script will automatically shut down the server and wipe the temporary session files for a clean exit.
+
+---
+
+## 📂 Directory Structure
+
+```text
+.
+├── lib/                # Ollama binary dependencies (CPU, CUDA, Vulkan)
+├── models/             # Pre-downloaded model data (Blobs & Manifests)
+├── ollama.exe          # The main AI engine executable
+├── run_portable.bat    # One-click launcher & session manager
+├── download_assets.bat # Initial setup script (Hugging Face downloader)
+└── README.md           # Project documentation
+```
+
+## ⚙️ How It Works
+
+`run_portable.bat` manages the environment by:
+1. **Setting Local Paths**: Redirects `OLLAMA_MODELS` and `OLLAMA_HOME` to the portable directory, ensuring no data is written to the host's `C:\Users` folder.
+2. **Isolated Temp Space**: Redirects Windows `TEMP` and `TMP` variables to a local folder to prevent polluting the host system.
+3. **Automated Lifecycle**: Starts the Ollama server in the background, runs the model, and performs a cleanup of the `temp/` directory upon exit.
+
+## 🤝 Contributing
+
+We welcome contributions! If you have a bug report or want to suggest a new bundled model, please see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 📜 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+*Built for privacy, portability, and performance.*
